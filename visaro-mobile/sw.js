@@ -1,4 +1,4 @@
-const C='visaro-v7';
+const C='visaro-v8';
 const FILES=['./','./index.html','./logo.png','./apple-touch-icon.png','./icon-192.png','./icon-512.png','./manifest.webmanifest',
 './pose_hello.png','./pose_point.png','./pose_think.png','./pose_doc.png','./pose_cheer.png','./pose_sorry.png','./pose_pass.png','./face.png','./face_head.png'];
 self.addEventListener('install',e=>{e.waitUntil(caches.open(C).then(c=>c.addAll(FILES)));self.skipWaiting()});
