@@ -434,8 +434,8 @@ body.calc-open .fab-bub{display:none}
 .dc .ic svg{width:18px;height:18px}
 .dc-why{margin:8px 0 0;padding:8px 12px;background:#F7FAFE;border-radius:10px;font-size:13.5px;color:#4A5565;line-height:1.55}
 .dc .dinfo{margin-top:6px}
-.fab-bub{animation:unfold .55s cubic-bezier(.2,1.3,.4,1) .8s both,bubhide .4s ease 9s forwards!important}
-.fabw:hover .fab-bub{animation:unfold .4s cubic-bezier(.2,1.3,.4,1) both!important}
+.fab-bub{animation:furl .7s cubic-bezier(.22,1.25,.36,1) .1s both,bubhide .4s ease 9s forwards!important}.fab-bub>*,.fab-bub{--x:0}@keyframes furl{0%{opacity:0;clip-path:circle(0% at 88% 108%);transform:scale(.6) rotate(4deg)}35%{opacity:1}70%{clip-path:circle(140% at 88% 108%);transform:scale(1.05) rotate(-1.5deg)}85%{transform:scale(.98) rotate(.5deg)}100%{opacity:1;clip-path:circle(150% at 88% 108%);transform:none}}
+.fabw:hover .fab-bub{animation:furl .5s cubic-bezier(.22,1.25,.36,1) both!important}
 @keyframes bubhide{to{opacity:0;visibility:hidden;transform:scale(.9)}}.dk-card.dc2 b{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 /* ---- plain-language questions (patch16) ---- */
 .qhelp{margin-top:6px}
