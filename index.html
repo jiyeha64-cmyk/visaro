@@ -537,6 +537,25 @@ header{border-bottom:1px solid #E6ECF4}
  .fab img{width:46px!important;height:46px!important}
  body.scrolling .fabw{transform:translateY(140%);opacity:0;pointer-events:none}
 }
+
+/* ---- calculator result ---- */
+#res{border:0!important;padding:0!important;margin-top:18px}
+.vd{display:flex;align-items:center;gap:16px;padding:18px 16px 18px 20px;border-radius:20px;color:#fff;position:relative;min-height:112px;box-sizing:border-box}
+.vd-n{background:#1F5FD8}.vd-y{background:#C2370B}.vd-bad{background:#4A5565}
+.vd-ic{flex:none;width:56px;height:56px;border-radius:50%;background:#fff;display:grid;place-items:center;font-size:34px;line-height:1;font-weight:900}
+.vd-n .vd-ic{color:#1F5FD8}.vd-y .vd-ic{color:#C2370B}.vd-bad .vd-ic{color:#4A5565}
+.vd-tx{flex:1;min-width:0}.vd-tx strong{display:block;font-size:24px;line-height:1.3;font-weight:900;word-break:keep-all}.vd-tx p{margin:5px 0 0;font-size:14.5px;line-height:1.5;color:#fff;word-break:keep-all}
+.vd img{flex:none;width:84px;height:100px;object-fit:contain;object-position:center bottom;align-self:flex-end;margin-bottom:-6px}
+.vd-in{animation:vdIn .45s cubic-bezier(.2,1.3,.4,1) both}.vd-in .vd-ic{animation:vdIc .5s cubic-bezier(.2,1.6,.4,1) .15s both}
+@keyframes vdIn{from{opacity:0;transform:translateY(12px) scale(.96)}}@keyframes vdIc{from{transform:scale(0)}}
+.vr{margin-top:10px;padding:12px 16px;border:1.5px solid #DCE5F1;border-radius:14px;background:#fff}
+.vr-t{display:flex;align-items:center;gap:10px;font-size:16px;color:#14305A}.vr-t b{overflow-wrap:anywhere}.vr-d{margin-left:auto;text-align:right}
+.vr-b{flex:none;padding:3px 12px;border-radius:999px;font-size:14px;font-weight:800}
+.vr-n .vr-b{background:#EAF2FF;color:#1A4FB8}.vr-y{border-color:#C2370B}.vr-y .vr-b{background:#C2370B;color:#fff}.vr-bad .vr-b{background:#E9EDF3;color:#38424F}
+.vr-g{height:10px;margin-top:10px;border-radius:99px;background:#E9EDF3;overflow:hidden}.vr-g i{display:block;height:100%;border-radius:99px;background:#1F5FD8}.vr-y .vr-g i{background:#C2370B}
+.vr small{display:block;margin-top:3px;text-align:right;font-size:13px;color:#4A5565}
+@media(max-width:520px){.vd{gap:12px;padding:16px 14px}.vd img{display:none}.vd-ic{width:46px;height:46px;font-size:28px}.vd-tx strong{font-size:21px}.vr-t{flex-wrap:wrap}}
+@media(prefers-reduced-motion:reduce){.vd-in,.vd-in .vd-ic{animation:none!important}}
 </style></head><body>
 
 <header><div class="in hrow"><div class="brand"><img class="face" src="face.png" alt="" aria-hidden="true"><div class="wm"><p class="logo">비자로</p><small class="wsub">VISARO · <span data-t="sub"></span></small></div></div><div class="langs" role="group" aria-label="Language"><button data-l="ko">한국어</button><button data-l="en">English</button><button data-l="zh">中文</button><button data-l="ja">日本語</button></div></div></header>
@@ -565,7 +584,7 @@ header{border-bottom:1px solid #E6ECF4}
 <div class="appd"><label for="appDate" data-t="appdate"></label><input type="date" id="appDate"></div>
 <div id="rows"></div>
 <button class="cbtn" id="addRow" type="button" data-t="addrow"></button>
-<div class="res" id="res"></div>
+<div class="res" id="res" aria-live="polite"></div>
 <p class="small" data-t="calcnote"></p>
 </section></div>
 </div>
@@ -1239,6 +1258,12 @@ counted:['(최근 5년 안 기간만 계산)','(only days within the last 5 year
 yes:['안내 기준에 따르면 범죄경력증명서 제출 대상 나라: {c}','Based on the guide\'s rules, you may need a criminal record certificate from: {c}','按指南标准，可能需要提交犯罪记录证明的国家：{c}','案内の基準では、犯罪経歴証明書の提出対象となる国：{c}'],
 no:['안내 기준에 해당하는 나라가 없어요. 추가 범죄경력증명서는 내지 않아도 되는 것으로 보여요.','No country meets the guide\'s rules, so an extra criminal record certificate likely isn\'t needed.','没有符合指南标准的国家，看来无需额外提交犯罪记录证明。','案内の基準に該当する国はないため、追加の犯罪経歴証明書は不要と考えられます。'],
 nodata:['체류 기록을 입력하면 결과가 나와요.','Enter a stay to see the result.','输入停留记录后显示结果。','滞在記録を入力すると結果が表示されます。'],
+rYes:['범죄경력증명서가 필요해요','Certificate needed','需要犯罪记录证明','犯罪経歴証明書が必要です'],
+rNo:['추가 증명서는 필요 없어요','No extra certificate needed','无需额外证明','追加の証明書は不要です'],
+rBad:['날짜를 확인해 주세요','Please check the dates','请检查日期','日付を確認してください'],
+rBadS:['종료일이 시작일보다 빨라서 계산할 수 없는 기록이 있어요.','A stay ends before it starts, so it cannot be calculated.','有停留记录的结束日早于开始日，无法计算。','終了日が開始日より前の記録があり、計算できません。'],
+bYes:['필요','Needed','需要','必要'],bNo:['불필요','Not needed','不需要','不要'],bBad:['날짜 확인','Check dates','检查日期','日付確認'],
+lim:['기준 {m}개월','Limit: {m} months','标准{m}个月','基準{m}か月'],
 apply:['이 결과를 질문에 적용','Apply this to the question','将此结果应用到问题','この結果を質問に適用'],
 applied:['적용했어요','Applied','已应用','適用しました'],
 unnamed:['이름 없는 나라','country not entered','未填写国家','国名未入力'],
@@ -1425,7 +1450,7 @@ const pd=s=>{if(!s)return null;const [y,m,d]=s.split('-').map(Number);return new
 const addM=(d,m)=>{const x=new Date(d);const day=x.getUTCDate();x.setUTCDate(1);x.setUTCMonth(x.getUTCMonth()+m);const last=new Date(Date.UTC(x.getUTCFullYear(),x.getUTCMonth()+1,0)).getUTCDate();x.setUTCDate(Math.min(day,last));return x};
 function diff(a,b){let y=0,mo=0;while(addM(a,(y+1)*12)<=b)y++;while(addM(a,y*12+mo+1)<=b)mo++;const base=addM(a,y*12+mo);const d=Math.round((b-base)/864e5);return {y,mo,d}}
 function rule(){const m=V&&V.ovm||6,w=V?V.ovw:5;return {m,w:w==null?5:w}}
-let lastHit=null;
+let lastHit=null,lastSt='';
 function calc(){
   const {m,w}=rule();
   $('rule').textContent=U('rule',{m,w:w?U('win'):''});
@@ -1435,14 +1460,19 @@ function calc(){
   rows.forEach(r=>{const f=pd(r.f);if(!f)return;let t=pd(r.t)||app;if(t>app)t=app;let s=f;let clipped=false;if(ws&&s<ws){s=ws;clipped=true}
     if(pd(r.t)&&pd(r.t)<f){out.push({r,name:r.c.trim()||U('unnamed'),txt:U('baddate'),hit:false,bad:true});return}
     if(t<=s){out.push({r,name:r.c.trim()||U('unnamed'),txt:U('dur',{y:0,mo:0,d:0})+' '+U('counted'),hit:false});return}
-    const dd=diff(s,t);const hit=addM(s,m)<=t;const name=r.c.trim()||U('unnamed');if(hit&&!hits.includes(name))hits.push(name);
-    out.push({r,name,txt:U('dur',dd)+(clipped?' '+U('counted'):''),hit});});
-  if(!out.length){$('res').innerHTML=`<p class="small">${U('nodata')}</p>`;lastHit=null;return}
+    const dd=diff(s,t);const lim=addM(s,m);const hit=lim<=t;const pct=Math.min(100,Math.round((t-s)/(lim-s)*100));const name=r.c.trim()||U('unnamed');if(hit&&!hits.includes(name))hits.push(name);
+    out.push({r,name,txt:U('dur',dd)+(clipped?' '+U('counted'):''),hit,pct});});
+  if(!out.length){$('res').innerHTML=`<p class="small">${U('nodata')}</p>`;lastHit=null;lastSt='';return}
   lastHit=hits;
   const canApply=V&&V.q.some(q=>q.ov)&&visibleQs().some(q=>q.ov);
-  $('res').innerHTML=out.map(o=>`<div class="rline${o.hit?' hit':''}${o.bad?' bad':''}"><span>${esc(o.name||o.r.c||U('unnamed'))}</span><span class="d">${esc(o.txt)}</span></div>`).join('')+
-   `<p class="verdict ${hits.length?'y':'n'}">${hits.length?esc(U('yes',{c:hits.join(', ')})):U('no')}</p>`+
-   (canApply?`<div class="acts"><button type="button" class="cbtn pri" id="applyRes">${U('apply')}</button></div>`:'');
+  const bad=out.some(o=>o.bad),st=hits.length?'y':bad?'bad':'n';if(st!=='n'&&!hits.length)lastHit=null;
+  const HD={y:['rYes','!','doc'],n:['rNo','✓','cheer'],bad:['rBad','?','think']}[st];
+  const sub=st==='y'?U('yes',{c:hits.join(', ')}):st==='bad'?U('rBadS'):U('no');
+  const short=x=>x.replace(/^0(년|y|年)\s*/,'');
+  $('res').innerHTML=`<div class="vd vd-${st}${st!==lastSt?' vd-in':''}"><span class="vd-ic" aria-hidden="true">${HD[1]}</span><div class="vd-tx"><strong>${esc(U(HD[0]))}</strong><p>${esc(sub)}${st==='y'&&bad?' '+esc(U('rBadS')):''}</p></div><img src="pose_${HD[2]}.png" alt=""></div>`+
+   out.map(o=>{const k=o.bad?'bad':o.hit?'y':'n';return `<div class="vr vr-${k}"><div class="vr-t"><b>${esc(o.name)}</b><span class="vr-d">${esc(short(o.txt))}</span><span class="vr-b">${esc(U(k==='y'?'bYes':k==='n'?'bNo':'bBad'))}</span></div>${o.bad?'':`<div class="vr-g"><i style="width:${o.pct||0}%"></i></div><small>${esc(U('lim',{m}))}</small>`}</div>`}).join('')+
+   (canApply&&lastHit?`<div class="acts"><button type="button" class="cbtn pri" id="applyRes">${U('apply')}</button></div>`:'');
+  lastSt=st;
 }
 $('rows').addEventListener('input',e=>{const row=e.target.closest('.crow');if(!row)return;rows[+row.dataset.i][e.target.dataset.k]=e.target.value;calc()});
 $('rows').addEventListener('click',e=>{const b=e.target.closest('[data-del]');if(!b)return;rows.splice(+b.dataset.del,1);if(!rows.length)rows=[{c:'',f:'',t:''}];drawRows();calc()});
@@ -1476,6 +1506,11 @@ $('copy').addEventListener('click',async()=>{
 });
 const h=(location.hash||'').slice(1);const hv=h&&D.find(v=>v.c.replace(/[^A-Za-z0-9]/g,'').toLowerCase()===h);
 applyLang();if(hv)choose(hv.c);
+/* AI가 찾은 결과를 화면에 적용하는 통로 (ai.js에서 사용) */
+window.visaroApp={mode(m){if(m!==MODE)document.querySelector('.modes [data-mode="'+m+'"]').click()},
+ pick(m,c){if(!(m==='stay'?S:D).some(v=>v.c===c))return false;this.mode(m);$('search').value='';choose(c);return true},
+ purpose(m,p){this.mode(m);V=null;ans={};done={};ovC=[];$('pick').classList.remove('done');$('search').value='';PO=p;drawVisas('');render()},
+ name(m,c){const v=(m==='stay'?S:D).find(v=>v.c===c);return v?c+' '+T(v.n):c}};
 if('serviceWorker' in navigator&&location.protocol.startsWith('http')){navigator.serviceWorker.register('sw.js').catch(()=>{})}
 
 const calcOpen=o=>{document.body.classList.toggle('calc-open',o);if(o){$('sec3').scrollTop=0}};
@@ -1490,4 +1525,5 @@ try{const bb=$('bub');let seen=false;const chk=()=>{const r=bb.getBoundingClient
 }
 </script>
 <script>(()=>{let t;addEventListener('scroll',()=>{document.body.classList.add('scrolling');clearTimeout(t);t=setTimeout(()=>document.body.classList.remove('scrolling'),700)},{passive:true})})();</script>
+<script src="ai.js"></script>
 </body></html>
