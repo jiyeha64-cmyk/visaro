@@ -25,7 +25,6 @@
     w1: ['어떤 비자인지 헷갈리세요? 저를 눌러 보세요!', 'Not sure which visa? Tap me!', '不确定是哪种签证？点我试试！', 'どのビザか迷っていますか？私を押してください！'],
     w2: ['두 가지만 고르면 맞는 체류자격 목록을 보여 드려요.', 'Pick two things and I will show matching visa types.', '选择两项，我就为您显示合适的资格列表。', '2つ選ぶと、合う在留資格の一覧をお見せします。'],
     b1: ['어떤 비자인지 헷갈리세요? 저에게 말로 물어보세요!', 'Not sure which visa? Just ask me!', '不确定是哪种签证？直接问我吧！', 'どのビザか迷っていますか？私に聞いてください！'],
-    b2: ['"공장에서 일하는데 연장하고 싶어요"처럼 말해 주시면 돼요.', 'Just say something like "I work in a factory and want to extend."', '比如可以说“我在工厂工作，想延期”。', '「工場で働いていて延長したい」のように話してください。'],
     b3: ['AI가 맞는 체류자격을 찾아 드려요.', 'I use AI to find the visa status that fits.', '我用AI帮您查找合适的滞留资格。', 'AIで合う在留資格をお探しします。'],
     bq: ['질문에 답하면 필요한 서류를 보여 드려요.', 'Answer the questions and I will show your documents.', '回答问题后，就会显示所需材料。', '質問に答えると必要な書類をお見せします。'],
     bd: ['서류 목록이 나왔어요! 준비한 것부터 체크해 보세요.', 'Your document list is ready! Tick off what you have.', '材料清单已生成！请勾选已准备好的。', '書類リストができました！準備できたものからチェックしましょう。'],
@@ -168,13 +167,14 @@
     clearTimeout(tipTimer); tip.hidden = true; void tip.offsetWidth;
     tipKey = key; tip.textContent = t(key); tip.hidden = false;
     if (p === 'talk') { now = 'hello'; talk(1800); } else { pose(p, 1500); hop(); }
-    tipTimer = setTimeout(() => { hush(); if (round < 6) tipTimer = setTimeout(invite, 7000); }, ms);
+    // 넓은 화면에서는 안내 말풍선을 계속 띄우고, 휴대폰에서는 글을 가리지 않게 가끔만 띄운다
+    tipTimer = setTimeout(() => { if (innerWidth > 640) return invite(); hush(); if (round < 6) tipTimer = setTimeout(invite, 7000); }, ms);
   }
-  const invite = () => { const [k, p] = (AI ? [['b1', 'hello'], ['b2', 'talk'], ['b3', 'talk']] : [['w1', 'hello'], ['w2', 'talk'], ['w1', 'talk']])[round % 3]; round++; speak(k, p, 8000); };
+  const invite = () => { const [k, p] = (AI ? [['b1', 'hello'], ['b3', 'talk']] : [['w1', 'hello'], ['w2', 'talk']])[round % 2]; round++; speak(k, p, 10000); };
 
   function toggle(open) {
     panel.hidden = !open; ag.classList.toggle('ag-open', open); tiger.setAttribute('aria-expanded', open); clearTimeout(tipTimer); hush();
-    if (open) { if (!log.children.length) start(); else hop(); if (AI) input.focus({ preventScroll: true }); else x.focus({ preventScroll: true }); } else { now = 'hello'; talk(0); }
+    if (open) { if (!log.children.length) start(); else hop(); if (AI) input.focus({ preventScroll: true }); else x.focus({ preventScroll: true }); } else { now = 'hello'; talk(0); tipTimer = setTimeout(invite, 2500); }
   }
   const down = (m) => { log.scrollTop = Math.max(0, Math.min(log.scrollHeight, m.offsetTop - log.offsetTop - 12)); };
   const msg = (cls, fill) => { const m = el('div', 'ag-m ' + cls); fill(m); log.append(m); down(m); return m; };
