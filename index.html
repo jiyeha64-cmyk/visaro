@@ -614,9 +614,6 @@ header{border-bottom:1px solid #E6ECF4}
 .dw{padding:12px 14px}.dw+.dw{border-top:1px solid #DCE5F1}
 .dw>b{display:block;margin-bottom:3px;font-size:14px;color:#14305A}.dw p{margin:0;line-height:1.6;color:#33415C}.dw p+p{margin-top:6px}
 .dw .dl{margin:6px 0 0!important}.dw .crit{margin-top:8px;border:1px solid #DCE5F1;border-radius:8px}
-#share{background:#FEE500;border-color:#FEE500;color:#191600;font-weight:500}#share:hover{background:#F5DC00}
-@keyframes hey{50%{box-shadow:0 0 0 8px rgba(254,229,0,.45)}}#share.hey{animation:hey 1.1s ease 4}
-@media(prefers-reduced-motion:reduce){#share.hey{animation:none;box-shadow:0 0 0 5px rgba(254,229,0,.6)}}
 </style></head><body>
 
 <header><div class="in hrow"><div class="brand"><img class="face" src="face.png" alt="" aria-hidden="true"><div class="wm"><p class="logo">비자로</p><small class="wsub">VISARO · <span data-t="sub"></span></small></div></div><div class="langs" role="group" aria-label="Language"><button data-l="ko">한국어</button><button data-l="en">English</button><button data-l="zh">中文</button><button data-l="ja">日本語</button></div></div></header>
@@ -636,7 +633,7 @@ header{border-bottom:1px solid #E6ECF4}
 <section id="qs"></section>
 <aside class="slip" id="slip" aria-live="polite"><div class="head"><h2 data-t="sliph"></h2><span class="cnt" id="cnt"></span></div><div class="slipbody"><div id="out"></div><div id="xnote"></div>
 
-<div class="acts"><button id="copy" type="button" data-t="copy"></button><button id="share" type="button" data-t="share"></button><button id="reset" type="button" data-t="reset"></button><p class="acthelp" id="actHelp"></p></div></div></aside>
+<div class="acts"><button id="copy" type="button" data-t="copy"></button><button id="reset" type="button" data-t="reset"></button><p class="acthelp" id="actHelp"></p></div></div></aside>
 </main><div style="height:26px"></div></div>
 <div class="stn" id="sec3" role="dialog" aria-modal="true" aria-labelledby="calch"><button type="button" class="calcx" id="calcX" aria-label="닫기">✕</button><span class="num">+</span><p class="step" data-t="calch"></p>
 <section id="calc" aria-labelledby="calch">
@@ -1313,7 +1310,6 @@ foot1:['참고용 시안이에요.','This is a reference prototype.','本页面�
 foot2:['실제 안내용이 아니에요.','Not official guidance.','并非正式指南。','公式案内ではありません。'],
 foot3:['최종 확인은 하이코리아·1345에서 하세요.','Confirm on HiKorea or call 1345.','请在HiKorea或1345最终确认。','最終確認はHiKorea・1345で。'],
 copy:['📋 서류 목록 복사하기','📋 Copy document list','📋 复制材料清单','📋 書類リストをコピー'],reset:['↺ 질문 처음부터 다시 답하기','↺ Answer questions again','↺ 重新回答问题','↺ 質問に最初から答え直す'],
-share:['💬 카카오톡으로 공유하기','💬 Share on KakaoTalk','💬 用KakaoTalk分享','💬 カカオトークで共有'],shared:['복사했어요! 카카오톡에 붙여 넣으세요','Copied! Paste it into KakaoTalk','已复制！请粘贴到KakaoTalk','コピーしました！カカオトークに貼り付けてください'],shmore:['외 {n}개','and {n} more','等另外{n}项','ほか{n}件'],shsite:['웹사이트를 열었어요. 노란 버튼을 눌러 주세요','Website opened. Press the yellow button there','已打开网站，请点击黄色按钮','サイトを開きました。黄色いボタンを押してください'],shopen:['이 목록 열어 보기','Open this list','打开此清单','このリストを開く'],
 copied:['복사됨','Copied','已复制','コピーしました'],nocopy:['복사 안 됨','Copy failed','复制失败','コピーできません'],
 pickfirst:['먼저 위에서 체류자격을 골라 주세요.','Pick a visa type above first.','请先在上方选择滞留资格。','まず上で在留資格を選んでください。'],
 slipempty:['체류자격을 고르면<br>여기에 필요한 서류가 나와요.','Pick a visa type<br>to see the documents here.','选择滞留资格后<br>这里会显示所需材料。','在留資格を選ぶと<br>ここに必要書類が表示されます。'],
@@ -1612,48 +1608,21 @@ $('out').addEventListener('click',e=>{const b=e.target.closest('.box');if(!b)ret
 $('qs').addEventListener('click',e=>{const p=e.target.closest('[data-edit]');if(!p)return;delete ans[p.dataset.edit];render();calc()});
 $('reset').addEventListener('click',()=>{ans={};done={};ovC=[];render();calc()});
 document.querySelector('.langs').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;L=b.dataset.l;try{localStorage.setItem('visaLang',L)}catch(x){}applyLang()});
-function listText(){
-  const items=V.none?[T(V.none)]:list().flatMap(d=>splitDocs(d.name));
-  return `${V.c} ${T(V.n)} · ${X('bpsub')}\n`+items.map((s,i)=>`${i+1}. ${s}`).join('\n');
-}
-const flash=(id,k,ms)=>{$(id).textContent=U(k);clearTimeout(flash[id]);flash[id]=setTimeout(()=>{$(id).textContent=U(id)},ms)};
-$('copy').addEventListener('click',async()=>{if(!V)return;try{await navigator.clipboard.writeText(listText());flash('copy','copied',1600)}catch(e){flash('copy','nocopy',1600)}});
-/* 공유 링크: 체류자격과 고른 답만 담아요 (이름·날짜 같은 개인정보는 넣지 않아요) */
-const SITE='https://jiyeha64-cmyk.github.io/visaro/',slug=v=>v.c.replace(/[^A-Za-z0-9]/g,'').toLowerCase();
-function shareUrl(){const p=new URLSearchParams();visibleQs().forEach(q=>{if(ans[q.k])p.set(q.k,ans[q.k])});p.set('_l',L);return SITE+'#'+(MODE==='stay'?'s':'')+slug(V)+'?'+p}
-/* 카카오톡 공유: 카카오 개발자 사이트에서 받은 JavaScript 키를 아래에 넣으면 채팅방 선택 창이 떠요. (어드민 키·REST 키는 넣으면 안 돼요) */
-const KAKAO_KEY='';
-const kakaoOn=()=>!!(window.Kakao&&Kakao.isInitialized&&Kakao.isInitialized());
-if(KAKAO_KEY&&location.protocol.startsWith('http')){const k=document.createElement('script');k.src='https://t1.kakaocdn.net/kakao_js_sdk/2.8.4/kakao.min.js';k.integrity='sha384-BGX7Wb16GmRFagri4bLJV2DgipVZaU2AI812GZtHtHzzDQJnfHasDXN5houxv45w';k.crossOrigin='anonymous';k.onload=()=>{try{Kakao.init(KAKAO_KEY)}catch(e){}};document.head.append(k)}
-function kakaoSend(){
-  const items=V.none?[T(V.none)]:list().flatMap(d=>splitDocs(d.name)),more=items.length-3,u=shareUrl(),link={mobileWebUrl:u,webUrl:u};
-  Kakao.Share.sendDefault({objectType:'feed',content:{title:`${V.c} ${T(V.n)} · ${X('bpsub')}`,description:items.slice(0,3).join(', ')+(more>0?' '+U('shmore').replace('{n}',more):''),imageUrl:SITE+'share_card.png',imageWidth:800,imageHeight:400,link},buttons:[{title:U('shopen'),link}]});
-}
-$('share').addEventListener('click',async()=>{
-  if(!V)return;
-  if(kakaoOn()){try{kakaoSend();return}catch(e){}}
-  if(KAKAO_KEY&&location.protocol==='file:'){window.open(shareUrl()+'&_s=1');flash('share','shsite',5000);return}
-  const text=`[비자로 VISARO] ${listText()}\n\n${U('shopen')}\n${shareUrl()}`;
-  if(navigator.share&&matchMedia('(pointer:coarse)').matches){try{await navigator.share({text});return}catch(e){if(e.name==='AbortError')return}}
-  try{await navigator.clipboard.writeText(text);flash('share','shared',4000)}catch(e){flash('share','nocopy',1600)}
+$('copy').addEventListener('click',async()=>{
+  if(!V)return;const Q=visibleQs();
+  const sp=s=>{const out=[];let d=0,cur='';for(const ch of String(s)){if('(（['.includes(ch))d++;if(')）]'.includes(ch))d=Math.max(0,d-1);if(d===0&&(ch===','||ch==='，'||ch==='、')){out.push(cur.trim());cur=''}else cur+=ch}if(cur.trim())out.push(cur.trim());return out.filter(Boolean)};
+  const items=V.none?[T(V.none)]:list().flatMap(d=>sp(d.name));
+  const txt=`${V.c} ${T(V.n)} · ${X('bpsub')}\n`+items.map((s,i)=>`${i+1}. ${s}`).join('\n');
+  try{await navigator.clipboard.writeText(txt);$('copy').textContent=U('copied')}catch(e){$('copy').textContent=U('nocopy')}
+  setTimeout(()=>{$('copy').textContent=U('copy')},1600);
 });
-function openShared(){
-  const [h,qs]=(location.hash||'').slice(1).split('?');if(!h)return false;
-  const v=D.find(v=>slug(v)===h),w=v?null:S.find(v=>'s'+slug(v)===h);if(!v&&!w)return false;
-  const p=new URLSearchParams(qs||'');if(LANGS.includes(p.get('_l'))){L=p.get('_l');applyLang()}
-  visaroApp.pick(v?'visa':'stay',(v||w).c);
-  (v||w).q.forEach(q=>{const a=p.get(q.k);if(a&&q.o.some(o=>o[0]===a))ans[q.k]=a});
-  render();calc();if(qs&&!visibleQs().some(q=>!ans[q.k]))setTimeout(()=>{if(p.get('_s')){$('share').scrollIntoView({block:'center'});$('share').classList.add('hey')}else $('slip').scrollIntoView({block:'start'})},500);
-  return true;
-}
-addEventListener('hashchange',openShared);
-applyLang();
+const h=(location.hash||'').slice(1);const hv=h&&D.find(v=>v.c.replace(/[^A-Za-z0-9]/g,'').toLowerCase()===h);
+applyLang();if(hv)choose(hv.c);
 /* AI가 찾은 결과를 화면에 적용하는 통로 (ai.js에서 사용) */
 window.visaroApp={mode(m){if(m!==MODE)document.querySelector('.modes [data-mode="'+m+'"]').click()},
  pick(m,c){if(!(m==='stay'?S:D).some(v=>v.c===c))return false;this.mode(m);$('search').value='';choose(c);return true},
  purpose(m,p){this.mode(m);V=null;ans={};done={};ovC=[];$('pick').classList.remove('done');$('search').value='';PO=p;drawVisas('');render()},
  name(m,c){const v=(m==='stay'?S:D).find(v=>v.c===c);return v?c+' '+T(v.n):c}};
-openShared();
 if('serviceWorker' in navigator&&location.protocol.startsWith('http')){navigator.serviceWorker.register('sw.js').catch(()=>{})}
 
 const calcOpen=o=>{document.body.classList.toggle('calc-open',o);if(o){$('sec3').scrollTop=0}};
