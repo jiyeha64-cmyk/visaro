@@ -23,7 +23,6 @@
     wopen: ['안내원에게 물어보기', 'Ask the guide', '咨询向导', '案内員に聞く'],
     wgo: ['목록 보기', 'Show list', '查看列表', '一覧を見る'],
     w1: ['어떤 비자인지 헷갈리세요? 저를 눌러 보세요!', 'Not sure which visa? Tap me!', '不确定是哪种签证？点我试试！', 'どのビザか迷っていますか？私を押してください！'],
-    w2: ['두 가지만 고르면 맞는 체류자격 목록을 보여 드려요.', 'Pick two things and I will show matching visa types.', '选择两项，我就为您显示合适的资格列表。', '2つ選ぶと、合う在留資格の一覧をお見せします。'],
     b1: ['어떤 비자인지 헷갈리세요? 저에게 말로 물어보세요!', 'Not sure which visa? Just ask me!', '不确定是哪种签证？直接问我吧！', 'どのビザか迷っていますか？私に聞いてください！'],
     b3: ['AI가 맞는 체류자격을 찾아 드려요.', 'I use AI to find the visa status that fits.', '我用AI帮您查找合适的滞留资格。', 'AIで合う在留資格をお探しします。'],
     bq: ['질문에 답하면 필요한 서류를 보여 드려요.', 'Answer the questions and I will show your documents.', '回答问题后，就会显示所需材料。', '質問に答えると必要な書類をお見せします。'],
@@ -168,9 +167,9 @@
     tipKey = key; tip.textContent = t(key); tip.hidden = false;
     if (p === 'talk') { now = 'hello'; talk(1800); } else { pose(p, 1500); hop(); }
     // 넓은 화면에서는 안내 말풍선을 계속 띄우고, 휴대폰에서는 글을 가리지 않게 가끔만 띄운다
-    tipTimer = setTimeout(() => { if (innerWidth > 640) return invite(); hush(); if (round < 6) tipTimer = setTimeout(invite, 7000); }, ms);
+    tipTimer = setTimeout(() => { if (innerWidth > 640) return AI || key !== 'w1' ? invite() : undefined; hush(); if (round < 6) tipTimer = setTimeout(invite, 7000); }, ms);
   }
-  const invite = () => { const [k, p] = (AI ? [['b1', 'hello'], ['b3', 'talk']] : [['w1', 'hello'], ['w2', 'talk']])[round % 2]; round++; speak(k, p, 10000); };
+  const invite = () => { const [k, p] = (AI ? [['b1', 'hello'], ['b3', 'talk']] : [['w1', 'hello']])[AI ? round % 2 : 0]; round++; speak(k, p, 10000); };
 
   function toggle(open) {
     panel.hidden = !open; ag.classList.toggle('ag-open', open); tiger.setAttribute('aria-expanded', open); clearTimeout(tipTimer); hush();
