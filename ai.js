@@ -15,6 +15,7 @@
     open: ['AI 안내원과 대화하기', 'Chat with the AI guide', '与AI向导对话', 'AI案内員と話す'],
     close: ['닫기', 'Close', '关闭', '閉じる'],
     again: ['처음부터', 'Start over', '重新开始', '最初から'],
+    cic: ['해외체류 계산기', 'Stay calculator', '停留时间计算', '滞在期間の計算'],
     calc: ['해외 체류기간 계산', 'Overseas stay calculator', '境外停留时间计算', '海外滞在期間の計算'],
     wname: ['비자로 안내원', 'Visaro guide', 'Visaro向导', 'ビザロ案内員'],
     wtitle: ['안녕하세요! 두 가지만 골라 주세요', 'Hello! Just pick two things', '您好！请选择两项', 'こんにちは！2つだけ選んでください'],
@@ -68,10 +69,12 @@
   const css = el('style');
   css.textContent = `
 .fabw{display:none!important}
-.cbn{display:flex;align-items:center;gap:16px;width:100%;margin:14px 0 0;padding:12px 14px 12px 18px;border:1.5px solid #CFE0F7;border-radius:18px;background:#fff;color:#14305A;font:inherit;text-align:left;cursor:pointer}
-.cbn:hover{border-color:#1F5FD8;background:#F7FAFE}.cbn:focus-visible,.ag :focus-visible{outline:3px solid #1F5FD8;outline-offset:2px}
-.cbn svg{flex:none;width:44px;height:44px;padding:9px;box-sizing:border-box;border-radius:12px;background:#EAF2FF;color:#1F5FD8}
-.cbn b{flex:0 1 auto;font-size:16px;line-height:1.45}.cbn span{flex:none;padding:9px 18px;border-radius:999px;background:#1F5FD8;color:#fff;font-size:15px;font-weight:700}
+.cic{position:fixed;left:24px;bottom:18px;z-index:50;display:flex;flex-direction:column;align-items:center;gap:4px;padding:0;border:0;background:none;color:#14305A;font:inherit;cursor:pointer;transition:transform .3s,opacity .3s}
+.cic svg{display:block;filter:drop-shadow(0 6px 10px rgba(20,48,90,.22));width:84px;height:104px;transition:transform .2s cubic-bezier(.3,1.6,.5,1)}.cic:hover svg{transform:translateY(-6px) rotate(-3deg)}.cic:active svg{transform:scale(.95)}
+.cic span{max-width:150px;padding:5px 13px;border:0;border-radius:999px;background:#1F5FD8;color:#fff;box-shadow:0 4px 10px rgba(31,95,216,.35);font-size:15px;font-weight:800;line-height:1.35;text-align:center}
+.cic:focus-visible,.ag :focus-visible{outline:3px solid #1F5FD8;outline-offset:2px;border-radius:14px}body.calc-open .cic{display:none}
+@media(max-width:1420px){.cic{left:12px;bottom:12px}.cic svg{width:56px;height:69px}.cic span{font-size:13px;padding:3px 9px}}
+#sec3{left:28px!important;right:auto!important;transform-origin:0 100%!important}
 .ag{position:fixed;right:20px;bottom:14px;z-index:50;display:flex;flex-direction:column;align-items:flex-end;pointer-events:none;color:#1e2124}
 .ag>*{pointer-events:auto}body.calc-open .ag{display:none}
 .ag-t{position:relative;width:138px;height:168px;padding:0;border:0;background:none;cursor:pointer}
@@ -109,15 +112,15 @@
 .ag-f[hidden],.ag-n[hidden]{display:none}.ag{transition:transform .3s,opacity .3s}
 @media(max-width:640px){body.scrolling .ag:not(.ag-open){transform:translateY(120%);opacity:0;pointer-events:none}}
 .ag-n{margin:0;padding:2px 18px 12px;background:#fff;font-size:13px;color:#555c66}
-@media(max-width:640px){.cbn{flex-wrap:wrap}.cbn b{flex:1 1 60%}.cbn span{margin-left:60px}.ag{right:10px;bottom:8px}.ag-t{width:104px;height:128px}.ag-t img{height:124px}.ag-tip{max-width:220px;font-size:14px}.ag-p{max-width:calc(100vw - 20px);max-height:calc(100vh - 156px)}}
-@media(prefers-reduced-motion:reduce){.ag *,.ag *::before,.ag{animation:none!important}}`;
+@media(max-width:640px){#sec3{left:12px!important}.cic{left:10px;bottom:10px}.cic svg{width:62px;height:77px}.cic span{font-size:13px;padding:3px 10px}body.scrolling .cic{transform:translateY(130%);opacity:0;pointer-events:none}.ag{right:10px;bottom:8px}.ag-t{width:104px;height:128px}.ag-t img{height:124px}.ag-tip{max-width:220px;font-size:14px}.ag-p{max-width:calc(100vw - 20px);max-height:calc(100vh - 156px)}}
+@media(prefers-reduced-motion:reduce){.cic svg{transition:none}.ag *,.ag *::before,.ag{animation:none!important}}`;
   document.head.append(css);
 
-  // ── 해외 체류기간 계산기: 첫 화면의 전용 배너 ──
-  const cbn = el('button', 'cbn'), cT = el('b'), cB = el('span');
+  // ── 해외 체류기간 계산기: 화면 왼쪽 아래의 계산기 아이콘 ──
+  const cbn = el('button', 'cic'), cB = el('span');
   cbn.type = 'button'; cbn.dataset.go = 'sec3';
-  cbn.innerHTML = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><rect x="4" y="2.5" width="16" height="19" rx="3"/><path d="M8 7h8M8 12h.01M12 12h.01M16 12h.01M8 16.5h.01M12 16.5h.01M16 16.5h.01"/></svg>';
-  cbn.append(cT, cB); document.querySelector('.titlebar .route').after(cbn);
+  cbn.innerHTML = '<svg viewBox="0 0 84 104" aria-hidden="true"><defs><linearGradient id="cicG" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#8DB9FB"/><stop offset="1" stop-color="#5B93F2"/></linearGradient></defs><rect x="4" y="5" width="76" height="96" rx="20" fill="#3A72D8"/><rect x="4" y="2" width="76" height="95" rx="20" fill="url(#cicG)"/><rect x="13" y="15" width="58" height="27" rx="9" fill="#fff"/><text x="63" y="35" text-anchor="end" font-size="18" font-weight="900" fill="#1F5FD8">6</text><rect x="13" y="51" width="16" height="10.5" rx="5" fill="#FFC9C4"/><rect x="34" y="51" width="16" height="10.5" rx="5" fill="#fff"/><rect x="55" y="51" width="16" height="10.5" rx="5" fill="#fff"/><rect x="13" y="65" width="16" height="10.5" rx="5" fill="#fff"/><rect x="34" y="65" width="16" height="10.5" rx="5" fill="#fff"/><rect x="55" y="65" width="16" height="10.5" rx="5" fill="#fff"/><rect x="13" y="79" width="16" height="10.5" rx="5" fill="#fff"/><rect x="34" y="79" width="16" height="10.5" rx="5" fill="#fff"/><rect x="55" y="79" width="16" height="10.5" rx="5" fill="#14305A"/></svg>';
+  cbn.append(cB); document.body.append(cbn);
 
   // ── 호랑이와 대화창 ──
   const ag = el('div', 'ag'), panel = el('section', 'ag-p'), head = el('div', 'ag-h'), hb = el('div'), hn = el('b');
@@ -255,7 +258,7 @@
     .observe(slip, { attributes: true, attributeFilter: ['class'] });
 
   const labels = () => {
-    cT.textContent = document.getElementById('fabBub').textContent; cB.textContent = t('calc');
+    cB.textContent = t('cic');
     hn.textContent = t(AI ? 'name' : 'wname'); again.textContent = t('again'); x.setAttribute('aria-label', t('close'));
     input.placeholder = t('ph'); input.setAttribute('aria-label', t('title')); go.textContent = t('go'); note.textContent = t('sub');
     tiger.setAttribute('aria-label', t(AI ? 'open' : 'wopen')); if (tipKey) tip.textContent = t(tipKey);
