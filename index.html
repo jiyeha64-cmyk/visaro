@@ -618,6 +618,19 @@ header{border-bottom:1px solid #E6ECF4}
 @keyframes hey{50%{box-shadow:0 0 0 8px rgba(254,229,0,.45)}}#share.hey{animation:hey 1.1s ease 4}
 @media(prefers-reduced-motion:reduce){#share.hey{animation:none;box-shadow:0 0 0 5px rgba(254,229,0,.6)}}
 .hk{color:#1A4FB8;font-weight:600;text-decoration:underline;text-underline-offset:3px;white-space:nowrap}
+
+/* ---- date fields on phones: iOS draws them wider than their box, so size them ourselves; ✕ moves up beside the country ---- */
+#sec3 input[type=date]{-webkit-appearance:none;appearance:none;min-width:0;max-width:100%;box-sizing:border-box;min-height:46px;text-align:left}
+#sec3 input[type=date]::-webkit-date-and-time-value{margin:0;text-align:left}
+#sec3 .crow>div{min-width:0}
+@media(max-width:640px){
+#sec3 .crow{grid-template-columns:minmax(0,1fr) minmax(0,1fr);column-gap:10px;row-gap:10px;position:relative}
+#sec3 .crow .cn{grid-row:1;padding-right:54px}
+#sec3 .crow .del{grid-column:2;grid-row:1;justify-self:end;align-self:end}
+#sec3 .crow input[type=date]{position:relative;padding-left:10px;padding-right:6px}
+/* 달력 아이콘 대신 칸 전체를 누르면 달력이 열려요 */
+#sec3 .crow input[type=date]::-webkit-calendar-picker-indicator{position:absolute;inset:0;width:100%;height:100%;margin:0;padding:0;opacity:0}
+}
 </style></head><body>
 
 <header><div class="in hrow"><div class="brand"><img class="face" src="face.png" alt="" aria-hidden="true"><div class="wm"><p class="logo">비자로</p><small class="wsub">VISARO · <span data-t="sub"></span></small></div></div><div class="langs" role="group" aria-label="Language"><button data-l="ko">한국어</button><button data-l="en">English</button><button data-l="zh">中文</button><button data-l="ja">日本語</button></div></div></header>
