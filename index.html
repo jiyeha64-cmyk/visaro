@@ -420,16 +420,15 @@ body.calc-open .fab-bub{display:none}
 .rs-grp h4{display:flex;align-items:center;gap:8px;margin:8px 0 0;font-size:15px;font-weight:900;color:#14305A}
 .rs-grp h4 span{background:#1F5FD8;color:#fff;padding:3px 12px;border-radius:99px;font-size:13.5px}
 .rs-grp.t2 h4 span{background:#3B82F6}.rs-grp.t3 h4 span{background:#fff;color:#1F5FD8;border:1.5px solid #9CC3FF}
-.rs-grp h4 em{font-style:normal;font-size:13px;color:#5A6B82;font-weight:700}
 .dc{display:grid;grid-template-columns:34px minmax(0,1fr);gap:12px;background:#fff;border:1.5px solid #E1E9F5;border-radius:18px;padding:14px 16px;box-shadow:0 2px 8px rgba(20,48,90,.05)}
 .dc .box{width:30px!important;height:30px!important;border-radius:50%!important;border:2px solid #B8CCE8!important;background:#fff;font-size:16px;font-weight:900;color:#fff;cursor:pointer;margin-top:2px}
 .dc.ok{background:#F5F9FF;border-color:#C9DCF6}.dc.ok .box{background:#1F5FD8!important;border-color:#1F5FD8!important}
 .dc.ok .dc-list span,.dc.ok .dc-one span{color:#8A97A8;text-decoration:line-through}
 .dc-main{position:relative;min-width:0}
-.dc-no{position:absolute;right:0;top:0;font-size:12px;font-weight:800;color:#9DB3D3}
-.dc-list{list-style:none;margin:0;padding:0 26px 0 0;display:flex;flex-direction:column;gap:7px}
+
+.dc-list{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:7px}
 .dc-list li,.dc-one{display:flex;align-items:flex-start;gap:9px;margin:0;font-size:16px;font-weight:700;color:#14305A;line-height:1.45}
-.dc-one{padding-right:26px}
+
 .dc .ic{flex:none;width:28px;height:28px;border-radius:9px;background:#EAF2FF;color:#1F5FD8;display:grid;place-items:center;margin-top:-2px}
 .dc .ic svg{width:18px;height:18px}
 .dc-why{margin:8px 0 0;padding:8px 12px;background:#F7FAFE;border-radius:10px;font-size:13.5px;color:#4A5565;line-height:1.55}
@@ -597,14 +596,26 @@ header{border-bottom:1px solid #E6ECF4}
 #sec3 .calcx{background:#fff}
 #sec3 .pad{background:rgba(255,255,255,.62)}
 @media(max-width:640px){#sec3{right:14px;bottom:18px;max-height:calc(100vh - 36px);padding:16px 12px 12px}.scr svg{width:25px;height:42px}}
+
+/* ---- hero card without tiger, step guide (not buttons) ---- */
+.desk{width:400px;height:384px}
+.dk-card.dc2{left:34px;top:84px;width:210px;height:130px}.dk-card.dc1{left:104px;top:122px;width:262px;box-sizing:border-box;padding:18px 22px 14px}
+.dk-card.dc1 small{font-size:12px}.dk-card.dc1 b{font-size:21px}.dk-card.dc1 p{font-size:15px;margin:8px 0}
+.steps{list-style:none;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));margin:30px 0 0;padding:0}
+.steps li{position:relative;display:flex;flex-direction:column;align-items:center;gap:8px;font-size:15px;color:#4A5565;text-align:center;cursor:default}
+.steps li+li::before{content:"";position:absolute;top:15px;right:calc(50% + 26px);width:calc(100% - 52px);height:3px;border-radius:3px;background:#C3D4EE}
+.steps i{display:grid;place-items:center;width:32px;height:32px;box-sizing:border-box;border-radius:50%;border:2px solid #B4C8E8;background:#fff;font-style:normal;font-size:15px;font-weight:700;color:#4A5565}
+.steps .on{color:#14305A;font-weight:800}.steps .on i{background:#1F5FD8;border-color:#1F5FD8;color:#fff;box-shadow:0 0 0 5px rgba(31,95,216,.16)}
+.steps .ok{color:#1A4FB8}.steps .ok i{border-color:#1F5FD8;color:#1F5FD8;background:#EAF2FF}.steps li.ok+li::before{background:#1F5FD8}
+@media(max-width:600px){.steps li{font-size:13px}}
 </style></head><body>
 
 <header><div class="in hrow"><div class="brand"><img class="face" src="face.png" alt="" aria-hidden="true"><div class="wm"><p class="logo">비자로</p><small class="wsub">VISARO · <span data-t="sub"></span></small></div></div><div class="langs" role="group" aria-label="Language"><button data-l="ko">한국어</button><button data-l="en">English</button><button data-l="zh">中文</button><button data-l="ja">日本語</button></div></div></header>
 <nav class="gnb" aria-label="메뉴"><div class="in"><button type="button" class="cur" data-go="sec1" data-t="m1"></button><button type="button" data-go="sec3" data-t="m2"></button></div></nav>
 <section class="titlebar"><div class="in"><div class="hero"><div class="tx"><p class="crumb" data-t="crumb" id="tCrumb"></p><h1 data-t="h1" id="tH1"></h1><p data-t="lead" id="tLead"></p>
 <div class="modes" role="group" aria-label="민원 종류"><button type="button" data-mode="visa" aria-pressed="true" data-t="mVisa"></button><button type="button" data-mode="stay" aria-pressed="false" data-t="mStay"></button></div>
-</div><div class="desk" aria-hidden="true"><span class="dk-chip" data-x="dkChip"></span><div class="dk-card dc2"><b data-x="dkCard"></b><i></i><i class="s"></i><i></i></div><div class="dk-card dc1"><small data-x="dkSlip"></small><b data-x="dkVisa"></b><p><span class="ck">✓</span><span data-x="dk1"></span></p><p><span class="ck">✓</span><span data-x="dk2"></span></p><p><span class="ck">✓</span><span data-x="dk3"></span></p><p><span class="ck no"></span><span data-x="dk4"></span></p></div><div class="hzbig" id="hzbig"></div></div></div>
-<nav class="route" aria-label="진행 단계"><button type="button" id="r1" data-go="sec1"><i>1</i><span data-t="r1"></span></button><button type="button" id="r2" data-go="qs"><i>2</i><span data-t="r2"></span></button><button type="button" id="r3" data-go="slip"><i>3</i><span data-t="r3"></span></button></nav></div></section>
+</div><div class="desk" aria-hidden="true"><span class="dk-chip" data-x="dkChip"></span><div class="dk-card dc2"><b data-x="dkCard"></b><i></i><i class="s"></i><i></i></div><div class="dk-card dc1"><small data-x="dkSlip"></small><b data-x="dkVisa"></b><p><span class="ck">✓</span><span data-x="dk1"></span></p><p><span class="ck">✓</span><span data-x="dk2"></span></p><p><span class="ck">✓</span><span data-x="dk3"></span></p><p><span class="ck no"></span><span data-x="dk4"></span></p></div></div></div>
+<ol class="steps" aria-label="진행 단계"><li id="r1"><i>1</i><span data-t="r1"></span></li><li id="r2"><i>2</i><span data-t="r2"></span></li><li id="r3"><i>3</i><span data-t="r3"></span></li></ol></div></section>
 <div class="wrap">
 <div class="stn" id="sec1"><span class="num">1</span><p class="step" data-t="r1"></p>
 <section class="pick" id="pick">
@@ -1442,16 +1453,15 @@ function render(){showSec2();const _sl=$('slip');if(_sl)_sl.classList.remove('ha
   const IC={pass:'<rect x="5" y="3" width="14" height="18" rx="2"/><circle cx="12" cy="10" r="3.2"/><path d="M8.5 16.5h7"/>',photo:'<rect x="3" y="6" width="18" height="14" rx="3"/><circle cx="12" cy="13" r="3.5"/><path d="M9 6l1.5-2h3L15 6"/>',fee:'<circle cx="12" cy="12" r="8.5"/><path d="M8 9l2 7 2-5 2 5 2-7M7.5 12h9"/>',form:'<rect x="5" y="3" width="14" height="18" rx="2"/><path d="M8.5 8h7M8.5 12h7M8.5 16h4"/>',cert:'<rect x="4" y="3" width="16" height="13" rx="2"/><path d="M8 7.5h8M8 11h5"/><circle cx="15.5" cy="17.5" r="2.5"/><path d="M14.3 19.6l-.8 2.4 2-1 2 1-.8-2.4"/>',money:'<rect x="3" y="6" width="18" height="12" rx="2"/><circle cx="12" cy="12" r="2.6"/><path d="M6.5 9.5v5M17.5 9.5v5"/>',school:'<path d="M3 9l9-5 9 5-9 5z"/><path d="M7 11.5V16c2.5 2 7.5 2 10 0v-4.5"/>',doc:'<path d="M6 3h8l4 4v14H6z"/><path d="M14 3v4h4M9 12h6M9 16h6"/>'};
   const icOf=k=>/여권|passport/i.test(k)?'pass':/사진/.test(k)?'photo':/수수료/.test(k)?'fee':/신청서|서식|신고서/.test(k)?'form':/잔고|재정|소득|급여|납세|통장|자금|투자금|송금/.test(k)?'money':/학교|입학|재학|교육|학력|졸업|성적|학위/.test(k)?'school':/증명|등록증|확인서|초청장|허가서|계약서/.test(k)?'cert':'doc';
   const ico=k=>`<span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">${IC[icOf(k)]}</svg></span>`;
-  const card=(d,no)=>{const parts=split(d.name),kp=split(d.k1),same=parts.length===kp.length;
+  const card=d=>{const parts=split(d.name),kp=split(d.k1),same=parts.length===kp.length;
     const body=parts.length>1?`<ul class="dc-list">${parts.map((p,x)=>`<li>${ico(same?kp[x]:d.k1)}<span>${esc(p)}</span></li>`).join('')}</ul>`:`<p class="dc-one">${ico(d.k1)}<span>${esc(d.name)}</span></p>`;
-    return `<article class="dc${done[d.id]?' ok':''}"><button type="button" class="box" role="checkbox" aria-checked="${!!done[d.id]}" aria-label="${esc(d.name)}" data-id="${d.id}">${done[d.id]?'✓':''}</button><div class="dc-main"><span class="dc-no">${no}</span>${body}${d.why?`<div class="dc-why">${short(d.why)}</div>`:''}${/결핵/.test(d.k1)?tbBox():''}${infoHtml(d.k1)}</div></article>`};
-  let no=0;
+    return `<article class="dc${done[d.id]?' ok':''}"><button type="button" class="box" role="checkbox" aria-checked="${!!done[d.id]}" aria-label="${esc(d.name)}" data-id="${d.id}">${done[d.id]?'✓':''}</button><div class="dc-main">${body}${d.why?`<div class="dc-why">${short(d.why)}</div>`:''}${/결핵/.test(d.k1)?tbBox():''}${infoHtml(d.k1)}</div></article>`};
   $('out').innerHTML=`<div class="rs${full?' full':''}${prev?' prev':''}"><div class="rs-head">${prev?`<span class="rs-hz">${HZP('doc')}</span>`:''}`+
    `<div class="rs-visa"><span class="rs-code">${esc(V.c)}</span><span class="rs-name">${esc(T(V.n))}</span>${full?`<span class="rs-done">✓ ${esc(X('rsAll'))}</span>`:''}</div>`+
    `<div class="rs-prog"><div class="rs-bar"><i style="width:${Ls.length?c/Ls.length*100:0}%"></i></div><span><b>${c}</b> / ${Ls.length}</span></div>`+
    `<p class="rs-tip">${esc(X('rsTip'))}</p><p class="rs-asof">${esc(X('rsAsOf'))}</p></div>`+
    (full?`<div class="bpcheer">${HZP('cheer')}<p>${esc(X('alldocs'))}</p></div>`:'')+
-   tags.map(t=>{const G=Ls.filter(d=>d.tag===t);return `<section class="rs-grp ${G[0].cls}"><h4><span>${esc(t)}</span><em>${G.length}</em></h4>${G.map(d=>card(d,++no)).join('')}</section>`}).join('')+
+   tags.map(t=>{const G=Ls.filter(d=>d.tag===t);return `<section class="rs-grp ${G[0].cls}"><h4><span>${esc(t)}</span></h4>${G.map(d=>card(d)).join('')}</section>`}).join('')+
    `</div>`;
 }
 
@@ -1545,7 +1555,6 @@ const st=MODE==='stay';$('tCrumb').dataset.t=st?'crumbS':'crumb';$('tH1').datase
 V=null;ans={};done={};ovC=[];$('pick').classList.remove('done');$('search').value='';$('chName').textContent='';$('chDesc').textContent='';
 try{history.replaceState(null,'',location.pathname)}catch(err){}
 applyLang();document.getElementById('sec1').scrollIntoView({behavior:'smooth',block:'start'});});
-document.querySelector('.route').addEventListener('click',e=>{const b=e.target.closest('[data-go]');if(!b)return;const tgt=b.dataset.go==='qs'&&!V?'sec1':(b.dataset.go==='slip'&&!V?'sec1':b.dataset.go);$(tgt).scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth',block:'start'});if(tgt==='sec1'&&!V)$('search').focus({preventScroll:true})});
 document.querySelector('.gnb').addEventListener('click',e=>{const b=e.target.closest('[data-go]');if(!b)return;document.querySelectorAll('.gnb [data-go]').forEach(x=>x.classList.toggle('cur',x===b));$(b.dataset.go).scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'})});
 $('visas').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;if(b.dataset.p){PO=PO===b.dataset.p?null:b.dataset.p;drawVisas('');hzReact();return}if(b.dataset.c)choose(b.dataset.c)});
 $('search').addEventListener('input',e=>drawVisas(e.target.value));
