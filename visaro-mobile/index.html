@@ -617,6 +617,7 @@ header{border-bottom:1px solid #E6ECF4}
 #share{background:#FEE500;border-color:#FEE500;color:#191600;font-weight:500}#share:hover{background:#F5DC00}
 @keyframes hey{50%{box-shadow:0 0 0 8px rgba(254,229,0,.45)}}#share.hey{animation:hey 1.1s ease 4}
 @media(prefers-reduced-motion:reduce){#share.hey{animation:none;box-shadow:0 0 0 5px rgba(254,229,0,.6)}}
+.hk{color:#1A4FB8;font-weight:600;text-decoration:underline;text-underline-offset:3px;white-space:nowrap}
 </style></head><body>
 
 <header><div class="in hrow"><div class="brand"><img class="face" src="face.png" alt="" aria-hidden="true"><div class="wm"><p class="logo">비자로</p><small class="wsub">VISARO · <span data-t="sub"></span></small></div></div><div class="langs" role="group" aria-label="Language"><button data-l="ko">한국어</button><button data-l="en">English</button><button data-l="zh">中文</button><button data-l="ja">日本語</button></div></div></header>
@@ -1202,6 +1203,8 @@ docs:[S_APP,S_ARC,S_PHOTO,...FEE('F-6'),S_HOME,S_HOST,S_DORM,
 ['세부자격','범죄경력증명서, 건강진단서','처음 F-6을 받을 때 본인의 범죄 경력과 건강을 확인해요',{min:['chg']}]],
 x:'혼인관계가 어려워졌다면 일반 연장이 아니라 다른 세부자격(F-6-3 등)을 검토해야 해요. 범죄경력증명서·건강진단서 대상은 법령 개정에 따라 달라질 수 있어요.'});
 const L4=(ko,en,zh,ja)=>[ko,en,zh,ja];
+/* 하이코리아 '체류자격별 통합 안내 매뉴얼(최신)' 게시글 */
+const HKM='https://www.hikorea.go.kr/board/BoardNtcDetailR.pt?BBS_SEQ=1&BBS_GB_CD=BS10&NTCCTT_SEQ=1062&page=1';
 const LK={
 hikorea:{u:'https://www.hikorea.go.kr',t:L4('하이코리아 (민원서식)','HiKorea (forms)','HiKorea（申请表格）','HiKorea（申請書式）')},
 visa:{u:'https://www.visa.go.kr',t:L4('대한민국 비자포털','Korea Visa Portal','韩国签证门户网站','韓国ビザポータル')},
@@ -1425,7 +1428,7 @@ h_route:['직접 신청: 내가 사는 나라의 한국 대사관·영사관에 
 o_route_emb:['제가 직접 대사관에 신청해요','I apply at the Korean embassy myself','我自己去韩国使馆申请','自分で韓国大使館に申請します'],
 s_route_emb:['내가 사는 나라의 한국 대사관·영사관','Korean embassy or consulate in your country','您所在国家的韩国使馆·领馆','住んでいる国の韓国大使館・領事館'],
 o_route_ccvi:['한국의 학교·회사·가족이 먼저 신청해 줘요','A school, company or family in Korea applies first','韩国的学校·公司·家人先替我申请','韓国の学校・会社・家族が先に申請します'],
-s_route_ccvi:['사증발급인정서(CCVI)를 받아 대사관에 내요','They get a CCVI, then you submit it to the embassy','取得签证认定书(CCVI)后交给使馆','査証発給認定書(CCVI)を受け取り大使館に提出'],dkChip:['체류 민원 · 제출서류 안내','Residence services · Document guide','滞留业务 · 提交材料指南','在留手続き · 提出書類案内'],dkCard:['외국인등록·체류','Residence card','外国人登录','外国人登録'],dkSlip:['제출서류 확인증','Document check slip','提交材料确认单','提出書類確認票'],dkVisa:['D-2 유학','D-2 Student','D-2 留学','D-2 留学'],dk1:['통합신청서','Application form','综合申请书','統合申請書'],dk2:['여권·사진','Passport · Photo','护照·照片','パスポート・写真'],dk3:['재학증명서','Certificate of enrollment','在学证明','在学証明書'],dk4:['재정능력 서류','Proof of finances','资金证明材料','経済力を証明する書類'],rsTip:['준비한 서류는 왼쪽 동그라미를 눌러 체크하세요','Tap the circle when a document is ready','准备好的材料请点击左侧圆圈打勾','準備できた書類は左の丸を押してチェック'],rsAsOf:['2026년 12월 기준 안내예요. 법령이 바뀌면 달라질 수 있어요.','As of Dec 2026. Rules may change.','截至2026年12月的信息，法规变更后可能有所不同。','2026年12月時点の案内です。法令改正で変わることがあります。'],rsAll:['서류 준비 완료!','All documents ready!','材料已全部准备好！','書類の準備完了！'],actHelp:['목록을 복사해 메모장·메신저에 붙여 넣을 수 있어요.','Copy the list to paste it into notes or a messenger.','可以复制清单，粘贴到备忘录或聊天软件。','リストをコピーしてメモやメッセンジャーに貼り付けられます。'],fab:['해외에서 6개월 이상 지낸 적 있나요? 아포스티유가 필요한지 여기서 확인해 보세요!','Lived abroad 6+ months? Check here whether you need an apostille!','在海外住过6个月以上吗？在这里确认是否需要海牙认证！','海外に6か月以上住んだことがありますか？アポスティーユが必要かここで確認！'],fabL:['해외 체류기간 계산기','Overseas stay calculator','境外停留时间计算器','海外滞在期間の計算'],qn:['질문 {i} / {t}','Question {i} of {t}','问题 {i} / {t}','質問 {i} / {t}'],myans:['내 답변 · 누르면 고칠 수 있어요','My answers · tap to edit','我的回答 · 点击可修改','私の回答 · 押すと修正できます'],alldone:['다 답했어요! 제출서류 체크리스트를 확인하세요.','All done! Check your document checklist.','回答完毕！请查看提交材料清单。','回答完了！提出書類チェックリストを確認してください。'],bpsub:['제출서류','Documents','提交材料','提出書類'],ready:['준비 중','PREPARING','准备中','準備中'],docs:['서류','Documents','材料','書類'],readyN:['준비 완료','Ready','已准备','準備済み'],stamp:['준비 완료','ALL SET','准备完毕','準備完了'],alldocs:['서류가 모두 준비됐어요! 신청할 때 빠짐없이 챙겨 가세요.','All documents ready! Bring them all when you apply.','材料都准备好了！申请时请全部带上。','書類が揃いました！申請時に忘れず持参してください。'],bpk:['제출서류 확인증','DOCUMENT CHECK SLIP','提交材料确认单','提出書類確認票'],lv:['체류자격','STATUS','滞留资格','在留資格'],lst:['진행 상태','PROGRESS','进度','進捗'],warnN:['꼭 확인할 점 {n}개','{n} {th} to check','{n}项注意事项','確認事項 {n}件'],purH:['목적으로 찾기','Find by purpose','按目的查找','目的から探す'],sub0:['많이 찾는 비자를 누르거나, 아래에서 목적을 골라 보세요!','Tap a popular visa, or pick your purpose below!','点击常用签证，或在下方选择目的！','よく検索されるビザを押すか、下で目的を選んでください！'],subP:['{p} 목적이군요! 아래에서 내 자격을 골라 주세요.','{p} — great! Pick your visa type below.','{p}，好的！请在下方选择资格。','{p}ですね！下で資格を選んでください。'],subQ:['검색 결과에서 골라 주세요.','Pick from the search results.','请从搜索结果中选择。','検索結果から選んでください。'],pickIn:['{p} 중에서 골라 주세요','Choose from {p}','请从{p}中选择','{p}から選んでください'],pop:['인기','Popular','热门','人気'],hi:['안녕하세요! 저는 해치예요.','Hi! I\'m Haechi.','你好！我是獬豸。','こんにちは！ヘチです。']});
+s_route_ccvi:['사증발급인정서(CCVI)를 받아 대사관에 내요','They get a CCVI, then you submit it to the embassy','取得签证认定书(CCVI)后交给使馆','査証発給認定書(CCVI)を受け取り大使館に提出'],dkChip:['체류 민원 · 제출서류 안내','Residence services · Document guide','滞留业务 · 提交材料指南','在留手続き · 提出書類案内'],dkCard:['외국인등록·체류','Residence card','外国人登录','外国人登録'],dkSlip:['제출서류 확인증','Document check slip','提交材料确认单','提出書類確認票'],dkVisa:['D-2 유학','D-2 Student','D-2 留学','D-2 留学'],dk1:['통합신청서','Application form','综合申请书','統合申請書'],dk2:['여권·사진','Passport · Photo','护照·照片','パスポート・写真'],dk3:['재학증명서','Certificate of enrollment','在学证明','在学証明書'],dk4:['재정능력 서류','Proof of finances','资金证明材料','経済力を証明する書類'],rsTip:['준비한 서류는 왼쪽 동그라미를 눌러 체크하세요','Tap the circle when a document is ready','准备好的材料请点击左侧圆圈打勾','準備できた書類は左の丸を押してチェック'],rsMan:['최신 안내매뉴얼 확인하기 (하이코리아)','Check the latest manual (HiKorea, in Korean)','查看最新指南手册（HiKorea，韩语）','最新の案内マニュアルを確認（HiKorea・韓国語）'],rsAsOf:['2026년 12월 기준 안내예요. 법령이 바뀌면 달라질 수 있어요.','As of Dec 2026. Rules may change.','截至2026年12月的信息，法规变更后可能有所不同。','2026年12月時点の案内です。法令改正で変わることがあります。'],rsAll:['서류 준비 완료!','All documents ready!','材料已全部准备好！','書類の準備完了！'],actHelp:['목록을 복사해 메모장·메신저에 붙여 넣을 수 있어요.','Copy the list to paste it into notes or a messenger.','可以复制清单，粘贴到备忘录或聊天软件。','リストをコピーしてメモやメッセンジャーに貼り付けられます。'],fab:['해외에서 6개월 이상 지낸 적 있나요? 아포스티유가 필요한지 여기서 확인해 보세요!','Lived abroad 6+ months? Check here whether you need an apostille!','在海外住过6个月以上吗？在这里确认是否需要海牙认证！','海外に6か月以上住んだことがありますか？アポスティーユが必要かここで確認！'],fabL:['해외 체류기간 계산기','Overseas stay calculator','境外停留时间计算器','海外滞在期間の計算'],qn:['질문 {i} / {t}','Question {i} of {t}','问题 {i} / {t}','質問 {i} / {t}'],myans:['내 답변 · 누르면 고칠 수 있어요','My answers · tap to edit','我的回答 · 点击可修改','私の回答 · 押すと修正できます'],alldone:['다 답했어요! 제출서류 체크리스트를 확인하세요.','All done! Check your document checklist.','回答完毕！请查看提交材料清单。','回答完了！提出書類チェックリストを確認してください。'],bpsub:['제출서류','Documents','提交材料','提出書類'],ready:['준비 중','PREPARING','准备中','準備中'],docs:['서류','Documents','材料','書類'],readyN:['준비 완료','Ready','已准备','準備済み'],stamp:['준비 완료','ALL SET','准备完毕','準備完了'],alldocs:['서류가 모두 준비됐어요! 신청할 때 빠짐없이 챙겨 가세요.','All documents ready! Bring them all when you apply.','材料都准备好了！申请时请全部带上。','書類が揃いました！申請時に忘れず持参してください。'],bpk:['제출서류 확인증','DOCUMENT CHECK SLIP','提交材料确认单','提出書類確認票'],lv:['체류자격','STATUS','滞留资格','在留資格'],lst:['진행 상태','PROGRESS','进度','進捗'],warnN:['꼭 확인할 점 {n}개','{n} {th} to check','{n}项注意事项','確認事項 {n}件'],purH:['목적으로 찾기','Find by purpose','按目的查找','目的から探す'],sub0:['많이 찾는 비자를 누르거나, 아래에서 목적을 골라 보세요!','Tap a popular visa, or pick your purpose below!','点击常用签证，或在下方选择目的！','よく検索されるビザを押すか、下で目的を選んでください！'],subP:['{p} 목적이군요! 아래에서 내 자격을 골라 주세요.','{p} — great! Pick your visa type below.','{p}，好的！请在下方选择资格。','{p}ですね！下で資格を選んでください。'],subQ:['검색 결과에서 골라 주세요.','Pick from the search results.','请从搜索结果中选择。','検索結果から選んでください。'],pickIn:['{p} 중에서 골라 주세요','Choose from {p}','请从{p}中选择','{p}から選んでください'],pop:['인기','Popular','热门','人気'],hi:['안녕하세요! 저는 해치예요.','Hi! I\'m Haechi.','你好！我是獬豸。','こんにちは！ヘチです。']});
 XT.allv[0]='전체 체류자격 한눈에 보기';
 const X=(k,o)=>{let s=PL(XT[k][li()],o);if(o)for(const x in o)s=s.split('{'+x+'}').join(o[x]);return s};
 const TBC=[
@@ -1486,7 +1489,7 @@ function render(){showSec2();const _sl=$('slip');if(_sl)_sl.classList.remove('ha
   $('out').innerHTML=`<div class="rs${full?' full':''}${prev?' prev':''}"><div class="rs-head">${prev?`<span class="rs-hz">${HZP('doc')}</span>`:''}`+
    `<div class="rs-visa"><span class="rs-code">${esc(V.c)}</span><span class="rs-name">${esc(T(V.n))}</span>${full?`<span class="rs-done">✓ ${esc(X('rsAll'))}</span>`:''}</div>`+
    `<div class="rs-prog"><div class="rs-bar"><i style="width:${Ls.length?c/Ls.length*100:0}%"></i></div><span><b>${c}</b> / ${Ls.length}</span></div>`+
-   `<p class="rs-tip">${esc(X('rsTip'))}</p><p class="rs-asof">${esc(X('rsAsOf'))}</p></div>`+
+   `<p class="rs-tip">${esc(X('rsTip'))}</p><p class="rs-asof">${esc(X('rsAsOf'))}<br><a class="hk" href="${HKM}" target="_blank" rel="noopener">${esc(X('rsMan'))} ↗</a></p></div>`+
    (full?`<div class="bpcheer">${HZP('cheer')}<p>${esc(X('alldocs'))}</p></div>`:'')+
    tags.map(t=>{const G=Ls.filter(d=>d.tag===t);return `<section class="rs-grp ${G[0].cls}"><h4><span>${esc(t)}</span></h4>${G.map(d=>card(d)).join('')}</section>`}).join('')+
    `</div>`;
@@ -1532,7 +1535,7 @@ function infoHtml(name,label){
     const same=groups.find(y=>y.g.length===g.length&&y.g.every((z,k)=>z===g[k]));const n=N.length===P.length?N[x]:'';
     if(same)same.n.push(n);else groups.push({g,n:[n]})});
   if(!groups.length)return '';
-  const one=it=>{if(MODE==='stay')return `<p>${esc(it[i+1])}</p>`;
+  const one=it=>{if(MODE==='stay')return `<p>${esc(it[i+1])}</p>`+(/하이코리아|HiKorea/.test(it[i+1])?`<p class="dl"><a href="${LK.hikorea.u}" target="_blank" rel="noopener">${esc(LK.hikorea.t[i])} ↗</a></p>`:'');
     const cr=it.crit&&(!it.critFor||it.critFor.includes(V.c))?CRIT[it.crit]:null;
     const links=it.l.map(k=>`<a href="${LK[k].u}" target="_blank" rel="noopener">${esc(LK[k].t[i])} ↗</a>`).join('');
     return `<p>${esc(it.w[i])}</p>${links?`<p class="dl">${links}</p>`:''}${cr?`<div class="crit"><b>${esc(cr.t[i])}</b><ul>${cr.items.map(x=>`<li>${esc(x[i])}</li>`).join('')}</ul></div>`:''}`};
@@ -1653,6 +1656,15 @@ window.visaroApp={mode(m){if(m!==MODE)document.querySelector('.modes [data-mode=
  pick(m,c){if(!(m==='stay'?S:D).some(v=>v.c===c))return false;this.mode(m);$('search').value='';choose(c);return true},
  purpose(m,p){this.mode(m);V=null;ans={};done={};ovC=[];$('pick').classList.remove('done');$('search').value='';PO=p;drawVisas('');render()},
  name(m,c){const v=(m==='stay'?S:D).find(v=>v.c===c);return v?c+' '+T(v.n):c}};
+/* 안내 문장 속 '하이코리아'를 누르면 바로 열리게 링크로 바꿔요 (이미 링크 버튼이 있는 발급처 칸은 빼요) */
+const HK=/하이코리아(?:\(hikorea\.go\.kr\))?|HiKorea(?:\s?[(（]hikorea\.go\.kr[)）])?/i;
+function linkHK(root){
+  const w=document.createTreeWalker(root,NodeFilter.SHOW_TEXT),L=[];
+  while(w.nextNode()){const n=w.currentNode;if(HK.test(n.data)&&n.parentElement&&!n.parentElement.closest('a,button,summary,script,style,textarea,.dw,.ag'))L.push(n)}
+  L.forEach(n=>{const m=n.data.match(HK),a=document.createElement('a');a.href=LK.hikorea.u;a.target='_blank';a.rel='noopener';a.className='hk';a.textContent=m[0]+' ↗';const rest=n.splitText(m.index);rest.data=rest.data.slice(m[0].length);rest.before(a)});
+}
+new MutationObserver(ms=>ms.forEach(m=>m.addedNodes.forEach(n=>{const e=n.nodeType===1?n:n.parentElement;if(e&&e.isConnected)linkHK(e)}))).observe(document.body,{childList:true,subtree:true});
+linkHK(document.body);
 openShared();
 if('serviceWorker' in navigator&&location.protocol.startsWith('http')){navigator.serviceWorker.register('sw.js').catch(()=>{})}
 
