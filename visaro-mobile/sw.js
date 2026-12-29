@@ -1,4 +1,4 @@
-const C='visaro-v29';
+const C='visaro-v30';
 const FILES=['./','./index.html','./logo.png','./apple-touch-icon.png','./icon-192.png','./icon-512.png','./manifest.webmanifest',
 './pose_hello.png','./pose_point.png','./pose_think.png','./pose_doc.png','./pose_cheer.png','./pose_sorry.png','./pose_pass.png','./face.png','./face_head.png','./pose_front.png',
 './ai.js','./bow_0.png','./bow_1.png','./bow_2.png','./bow_3.png','./bow_4.png','./bow_5.png','./bow_6.png','./bow_7.png','./bow_8.png'];
