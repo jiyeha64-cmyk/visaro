@@ -89,6 +89,8 @@
 @keyframes agPulse{50%{transform:scale(1.18)}}
 .ag-tip{position:relative;max-width:270px;margin:0 6px 10px 0;padding:13px 17px;border:2px solid #1F5FD8;border-radius:20px 20px 6px 20px;background:#fff;color:#14305A;font:inherit;font-size:15px;font-weight:700;line-height:1.5;text-align:left;cursor:pointer;box-shadow:0 10px 24px rgba(31,95,216,.2);transform-origin:90% 100%;animation:agPop .45s cubic-bezier(.2,1.4,.4,1)}
 .ag-tip[hidden],.ag-p[hidden]{display:none}
+/* 서류 목록을 읽는 동안에는 호랑이와 계산기를 작게 */
+.ag-t,.cic{transition:width .3s,height .3s}body.reading .ag:not(.ag-open) .ag-tip{display:none}body.reading .ag:not(.ag-open) .ag-t{width:72px;height:88px}body.reading .ag:not(.ag-open) .ag-t img{height:84px}body.reading .ag:not(.ag-open) .ag-t i{top:2px;right:-6px;font-size:11px;padding:1px 7px}@media(max-width:1100px){body.reading .cic{display:none}}body.reading .cic svg{width:44px;height:54px}body.reading .cic span{font-size:12px;padding:2px 8px}
 @keyframes agPop{from{opacity:0;transform:scale(.5) translateY(16px)}}
 .ag-p{width:400px;max-width:calc(100vw - 40px);max-height:calc(100vh - 210px);margin-bottom:8px;display:flex;flex-direction:column;overflow:hidden;border:1.5px solid #CFE0F7;border-radius:24px;background:#F3F7FD;box-shadow:0 20px 50px rgba(20,48,90,.28);transform-origin:90% 100%;animation:agPop .35s cubic-bezier(.2,1.2,.4,1)}
 .ag-h{display:flex;align-items:center;gap:8px;padding:12px 12px 12px 18px;background:#1F5FD8;color:#fff}.ag-h div{flex:1;min-width:0}.ag-h b{display:block;font-size:17px;line-height:1.35}
@@ -169,7 +171,7 @@
     // 넓은 화면에서는 안내 말풍선을 계속 띄우고, 휴대폰에서는 글을 가리지 않게 가끔만 띄운다
     tipTimer = setTimeout(() => { if (innerWidth > 640) return AI || key !== 'w1' ? invite() : undefined; hush(); if (round < 6) tipTimer = setTimeout(invite, 7000); }, ms);
   }
-  const invite = () => { const [k, p] = (AI ? [['b1', 'hello'], ['b3', 'talk']] : [['w1', 'hello']])[AI ? round % 2 : 0]; round++; speak(k, p, 10000); };
+  const invite = () => { if (document.querySelector('.two.fin')) { hush(); clearTimeout(tipTimer); tipTimer = setTimeout(invite, 2000); return; } /* 서류 목록을 읽는 동안에는 말풍선이 가리지 않게 쉬어요 */ const [k, p] = (AI ? [['b1', 'hello'], ['b3', 'talk']] : [['w1', 'hello']])[AI ? round % 2 : 0]; round++; speak(k, p, 10000); };
 
   function toggle(open) {
     panel.hidden = !open; ag.classList.toggle('ag-open', open); tiger.setAttribute('aria-expanded', open); clearTimeout(tipTimer); hush();
