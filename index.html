@@ -1672,7 +1672,7 @@ applyLang();document.getElementById('sec1').scrollIntoView({behavior:'smooth',bl
 document.querySelector('.gnb').addEventListener('click',e=>{const b=e.target.closest('[data-go]');if(!b)return;document.querySelectorAll('.gnb [data-go]').forEach(x=>x.classList.toggle('cur',x===b));$(b.dataset.go).scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'})});
 $('visas').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;if(b.dataset.p){PO=PO===b.dataset.p?null:b.dataset.p;drawVisas('');hzReact();return}if(b.dataset.c)choose(b.dataset.c)});
 $('search').addEventListener('input',e=>drawVisas(e.target.value));
-$('change').addEventListener('click',()=>{$('pick').classList.remove('done');drawVisas($('search').value);$('search').focus()});
+$('change').addEventListener('click',()=>{$('pick').classList.remove('done');route(0);drawVisas($('search').value);$('search').focus()});
 $('qs').addEventListener('click',e=>{if(e.target.closest('.tocalc')){$('calc').scrollIntoView({behavior:'smooth'});return}const b=e.target.closest('.opts button');if(!b)return;const k=b.parentElement.dataset.k;ans[k]=b.dataset.v;if(k==='ov'&&b.dataset.v!=='y')ovC=[];render();calc()});
 $('out').addEventListener('click',e=>{const b=e.target.closest('.box');if(!b)return;done[b.dataset.id]=!done[b.dataset.id];render()});
 $('qs').addEventListener('click',e=>{const p=e.target.closest('[data-edit]');if(!p)return;delete ans[p.dataset.edit];render();calc()});
